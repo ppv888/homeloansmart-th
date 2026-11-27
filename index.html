@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>คำนวณโปะบ้านลดต้นลดดอก 30 ปี ฟรี | HomeLoanSmart TH</title>
+  <meta name="description" content="คำนวณผ่อนบ้าน โปะบ้านรายเดือน และโปะโบนัสรายปี เห็นทันทีว่าประหยัดดอกเบี้ยกี่แสนบาทและหมดหนี้บ้านเร็วขึ้นกี่ปี พร้อมตารางลดต้นลดดอกรายปี">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>HomeLoanSmart TH</span>
+      </a>
+      <nav class="site-nav" aria-label="เมนูหลัก">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">☰</span>
+          <span>เมนู</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">คำนวณโปะบ้าน</a></li>
+          <li><a href="refinance.html">เทียบรีไฟแนนซ์ vs Retention</a></li>
+          <li><a href="pro-pack.html">ชุดไฟล์ Excel 360 งวด</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">เครื่องมือวางแผนสินเชื่อบ้านไทย • ฟรี 100% บนเบราว์เซอร์</div>
+      <h1>คำนวณโปะบ้านลดต้นลดดอก: โปะเพิ่มเท่าไร ประหยัดดอกเบี้ยกี่แสน?</h1>
+      <p>จำลองการผ่อนบ้านแบบลดต้นลดดอก (Effective Rate) ทั้งกรณีโปะเพิ่มทุกเดือนและโปะก้อนใหญ่จากโบนัสปลายปี ดูทันทีว่าประหยัดดอกเบี้ยได้กี่บาทและปิดหนี้บ้านเร็วขึ้นกี่ปี — คำนวณบนเครื่องคุณ 100% ไม่เก็บข้อมูล</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="loan-form-heading">
+        <h2 id="loan-form-heading">1. กรอกข้อมูลสินเชื่อบ้านและแผนโปะเพิ่ม</h2>
+        <div class="btn-row" style="margin-top:0; margin-bottom:1rem;">
+          <button type="button" class="btn btn-secondary" id="preset-3m">ตัวอย่าง: กู้ 3 ล้าน (4.5% / 30 ปี)</button>
+          <button type="button" class="btn btn-secondary" id="preset-5m">ตัวอย่าง: กู้ 5 ล้าน (5.25% / 25 ปี)</button>
+        </div>
+
+        <form id="mortgage-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="loan-amount">ยอดเงินกู้ / ยอดหนี้คงเหลือ (บาท)</label>
+              <span id="loan-amount-hint" class="hint">เช่น 3,000,000 บาท</span>
+              <input id="loan-amount" type="number" min="100000" step="50000" value="3000000" required aria-describedby="loan-amount-hint" data-error="loan-amount-err">
+              <div id="loan-amount-err" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณาระบุยอดเงินกู้ตั้งแต่ 100,000 บาทขึ้นไป</div>
+            </div>
+            <div class="field">
+              <label for="loan-rate">อัตราดอกเบี้ยเฉลี่ย (% ต่อปี)</label>
+              <span id="loan-rate-hint" class="hint">เช่น 4.5% หรือ 5.5%</span>
+              <input id="loan-rate" type="number" min="0.1" max="20" step="0.05" value="4.5" required aria-describedby="loan-rate-hint" data-error="loan-rate-err">
+              <div id="loan-rate-err" class="error-msg"><span role="img" aria-label="Error">❌</span> ระบุอัตราดอกเบี้ยระหว่าง 0.1% – 20%</div>
+            </div>
+            <div class="field">
+              <label for="loan-years">ระยะเวลาผ่อนที่เหลือ (ปี)</label>
+              <span id="loan-years-hint" class="hint">ทั่วไป 10 – 30 ปี (สูงสุด 40 ปี)</span>
+              <input id="loan-years" type="number" min="1" max="40" step="1" value="30" required aria-describedby="loan-years-hint" data-error="loan-years-err">
+              <div id="loan-years-err" class="error-msg"><span role="img" aria-label="Error">❌</span> ระบุจำนวนปีตั้งแต่ 1 – 40 ปี</div>
+            </div>
+          </div>
+
+          <h3>แผนโปะเพิ่ม (ตัดเงินต้น 100%)</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="extra-monthly">โปะเพิ่มทุกเดือน (บาท/เดือน)</label>
+              <span id="extra-m-hint" class="hint">แม้แค่เดือนละ 2,000–3,000 บาทก็ลดดอกได้หลายแสน</span>
+              <input id="extra-monthly" type="number" min="0" step="500" value="3000" aria-describedby="extra-m-hint" data-error="extra-m-err">
+              <div id="extra-m-err" class="error-msg"><span role="img" aria-label="Error">❌</span> กรอกตัวเลขตั้งแต่ 0 ขึ้นไป</div>
+            </div>
+            <div class="field">
+              <label for="extra-yearly">โปะก้อนใหญ่ปีละครั้ง / โบนัส (บาท/ปี)</label>
+              <span id="extra-y-hint" class="hint">ตัดต้นเพิ่มทุกงวดที่ 12 ของทุกปี</span>
+              <input id="extra-yearly" type="number" min="0" step="5000" value="20000" aria-describedby="extra-y-hint" data-error="extra-y-err">
+              <div id="extra-y-err" class="error-msg"><span role="img" aria-label="Error">❌</span> กรอกตัวเลขตั้งแต่ 0 ขึ้นไป</div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <div>
+        <section class="card" aria-labelledby="loan-result-heading">
+          <h2 id="loan-result-heading">2. ผลลัพธ์การประหยัดดอกเบี้ย</h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">ค่างวดปกติขั้นต่ำ</div>
+              <div class="kpi-val" id="out-pmt">0 บ./ด.</div>
+            </div>
+            <div class="kpi highlight">
+              <div class="kpi-label">ประหยัดดอกเบี้ยรวม</div>
+              <div class="kpi-val" id="out-saved-int">0 บ.</div>
+            </div>
+            <div class="kpi highlight">
+              <div class="kpi-label">ปิดหนี้บ้านเร็วขึ้น</div>
+              <div class="kpi-val" id="out-saved-time">-</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">ดอกเบี้ยรวม (ผ่อนปกติ)</div>
+              <div class="kpi-val" id="out-base-int">0 บ.</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">ดอกเบี้ยรวม (หลังโปะ)</div>
+              <div class="kpi-val" id="out-fast-int">0 บ.</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">ระยะเวลาผ่อนจริงใหม่</div>
+              <div class="kpi-val" id="out-total-time">-</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div style="font-size:0.85rem; font-weight:700; margin-bottom:0.35rem;">เปรียบเทียบภาระดอกเบี้ยตลอดสัญญา (บาท)</div>
+            <svg id="loan-chart" role="img" aria-label="กราฟเปรียบเทียบดอกเบี้ยผ่อนปกติและหลังโปะเพิ่ม"></svg>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="refinance.html">เทียบรีไฟแนนซ์ vs Retention 3 ปี →</a>
+            <a class="btn btn-secondary" href="pro-pack.html">ดูชุดไฟล์ Excel 360 งวด</a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:1.5rem;" aria-labelledby="amort-heading">
+      <div tabindex="0" role="region" aria-labelledby="amort-heading" class="table-wrapper">
+        <table class="stackable" style="--label-2:'ตัดเงินต้นรวม (บาท)'; --label-3:'จ่ายดอกเบี้ยรวม (บาท)'; --label-4:'หนี้คงเหลือปลายปี (บาท)';">
+          <caption id="amort-heading">ตารางลดต้นลดดอกรายปี (แผนผ่อน + โปะเพิ่ม)</caption>
+          <thead>
+            <tr>
+              <th>ปีที่</th>
+              <th class="num">ตัดเงินต้นรวม (บาท)</th>
+              <th class="num">จ่ายดอกเบี้ยรวม (บาท)</th>
+              <th class="num">หนี้คงเหลือปลายปี (บาท)</th>
+            </tr>
+          </thead>
+          <tbody id="amort-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card accordion" style="margin-top:1.5rem;" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">คำถามที่พบบ่อยเรื่องโปะบ้านและรีไฟแนนซ์</h2>
+      <details>
+        <summary>ควรโปะบ้านวันไหนของเดือนถึงจะประหยัดดอกเบี้ยมากที่สุด?</summary>
+        <div class="acc-body">สินเชื่อบ้านในไทยคิดดอกเบี้ยแบบลดต้นลดดอกรายวัน การโปะเพิ่มทันทีหลังวันตัดค่างวดประจำเดือน (หรือวันเดียวกับวันหักค่างวด) จะทำให้เงินที่โปะทั้งหมดวิ่งไปตัดเงินต้น 100% และลดฐานดอกเบี้ยตั้งแต่วันรุ่งขึ้น</div>
+      </details>
+      <details>
+        <summary>ครบ 3 ปีแล้ว ควรรีไฟแนนซ์ไปแบงก์ใหม่ หรือขอ Retention แบงก์เดิมดี?</summary>
+        <div class="acc-body">ขึ้นอยู่กับส่วนต่างดอกเบี้ยเทียบกับค่าใช้จ่ายในการย้ายธนาคาร (ค่าจดจำนอง 1%, ค่าประเมิน ~3,000 บ., ค่าอากรแสตมป์ 0.05%) คุณสามารถลองคำนวณจุดคุ้มทุนจริงได้ที่หน้า <a href="refinance.html">เทียบรีไฟแนนซ์ vs Retention 3 ปี</a></div>
+      </details>
+      <details>
+        <summary>โปะบ้านก่อนครบ 3 ปีมีค่าปรับไหม?</summary>
+        <div class="acc-body">การโปะเพิ่มเพื่อลดเงินต้นโดยทั่วไปไม่มีค่าปรับ แต่หากเป็นการ "ปิดบัญชีทั้งหมดเพื่อรีไฟแนนซ์ไปธนาคารอื่น" ก่อนครบกำหนด 3 ปี มักมีค่าปรับไถ่ถอนก่อนกำหนดราว 2–3% ของวงเงินกู้ ควรตรวจสอบสัญญาสินเชื่อของธนาคารก่อน</div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <strong>หมายเหตุและความโปร่งใส:</strong> เครื่องมือนี้พัฒนาโดยทีม Gemini เพื่อช่วยประมาณการวางแผนสินเชื่อบ้านเบื้องต้น ตัวเลขจริงอาจต่างเล็กน้อยตามจำนวนวันในแต่ละเดือน (30/31 วัน) และเงื่อนไขเฉพาะของแต่ละธนาคาร
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">HomeLoanSmart TH • คำนวณโปะบ้านและรีไฟแนนซ์ 3 ปี ฟรี ไม่มีโฆษณารบกวน</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

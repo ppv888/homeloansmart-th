@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HomeLoanSmart TH">
+  <rect width="64" height="64" rx="14" fill="#1d4ed8"/>
+  <path d="M14 31L32 16l18 15v18H38V37H26v12H14z" fill="#ffffff"/>
+  <circle cx="47" cy="45" r="8" fill="#10b981"/>
+  <path d="M43.5 45l2.5 2.5 4.5-5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

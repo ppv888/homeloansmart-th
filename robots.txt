@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ppv888.github.io/homeloansmart-th/sitemap.xml

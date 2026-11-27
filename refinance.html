@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>เปรียบเทียบรีไฟแนนซ์บ้าน vs Retention 3 ปี คุ้มไหม? | HomeLoanSmart TH</title>
+  <meta name="description" content="คำนวณจุดคุ้มทุนรีไฟแนนซ์บ้านเทียบกับขอ Retention ธนาคารเดิม รวมค่าจดจำนอง 1% ค่าประเมิน และค่าอากรแสตมป์ ครบจบใน 1 นาที">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>HomeLoanSmart TH</span>
+      </a>
+      <nav class="site-nav" aria-label="เมนูหลัก">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">☰</span>
+          <span>เมนู</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">คำนวณโปะบ้าน</a></li>
+          <li><a href="refinance.html" aria-current="page">เทียบรีไฟแนนซ์ vs Retention</a></li>
+          <li><a href="pro-pack.html">ชุดไฟล์ Excel 360 งวด</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">ครบ 3 ปีเมื่อไรต้องเช็ก • คำนวณจุดคุ้มทุนสุทธิ</div>
+      <h1>รีไฟแนนซ์บ้านไปแบงก์ใหม่ vs ขอ Retention แบงก์เดิม แบบไหนคุ้มกว่า?</h1>
+      <p>ใส่ยอดหนี้บ้านคงเหลือ อัตราดอกเบี้ยลอยตัวเดิม ดอกเบี้ย Retention และดอกเบี้ยรีไฟแนนซ์ 3 ปีแรก พร้อมค่าใช้จ่ายย้ายแบงก์ ระบบคำนวณส่วนต่างสุทธิและเดือนที่คืนทุนให้ทันที</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="refi-form-heading">
+        <h2 id="refi-form-heading">1. กรอกเงื่อนไขดอกเบี้ยและค่าใช้จ่าย</h2>
+        <form id="refi-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="refi-bal">ยอดหนี้บ้านคงเหลือ (บาท)</label>
+              <span id="refi-bal-hint" class="hint">ยอดเงินต้นคงเหลือ ณ วันครบ 3 ปี</span>
+              <input id="refi-bal" type="number" min="100000" step="50000" value="2800000" aria-describedby="refi-bal-hint" data-error="refi-bal-err">
+              <div id="refi-bal-err" class="error-msg"><span role="img" aria-label="Error">❌</span> ระบุยอดหนี้ตั้งแต่ 100,000 บาทขึ้นไป</div>
+            </div>
+            <div class="field">
+              <label for="refi-pmt">ค่างวดที่ผ่อนต่อเดือน (บาท)</label>
+              <span id="refi-pmt-hint" class="hint">ใช้ยอดผ่อนเท่ากันเพื่อเทียบดอกเบี้ยและเงินต้นที่ลด</span>
+              <input id="refi-pmt" type="number" min="1000" step="500" value="18000" aria-describedby="refi-pmt-hint" data-error="refi-pmt-err">
+              <div id="refi-pmt-err" class="error-msg"><span role="img" aria-label="Error">❌</span> ระบุค่างวดต่อเดือน</div>
+            </div>
+            <div class="field">
+              <label for="refi-old-rate">ดอกเบี้ยลอยตัวเดิม (% ต่อปี)</label>
+              <span id="refi-old-hint" class="hint">หากไม่ทำอะไรเลยหลังครบ 3 ปี (เช่น 5.75%)</span>
+              <input id="refi-old-rate" type="number" min="0.5" max="15" step="0.05" value="5.75" aria-describedby="refi-old-hint" data-error="refi-old-err">
+              <div id="refi-old-err" class="error-msg"><span role="img" aria-label="Error">❌</span> ระบุระหว่าง 0.5% – 15%</div>
+            </div>
+            <div class="field">
+              <label for="refi-ret-rate">ดอกเบี้ย Retention แบงก์เดิม (% เฉลี่ย 3 ปี)</label>
+              <span id="refi-ret-hint" class="hint">ขอลดดอกเบี้ยที่เดิม ไม่มีค่าจดจำนอง (เช่น 3.85%)</span>
+              <input id="refi-ret-rate" type="number" min="0.5" max="15" step="0.05" value="3.85" aria-describedby="refi-ret-hint" data-error="refi-ret-err">
+              <div id="refi-ret-err" class="error-msg"><span role="img" aria-label="Error">❌</span> ระบุระหว่าง 0.5% – 15%</div>
+            </div>
+            <div class="field">
+              <label for="refi-new-rate">ดอกเบี้ยรีไฟแนนซ์แบงก์ใหม่ (% เฉลี่ย 3 ปี)</label>
+              <span id="refi-new-hint" class="hint">โปรโมชัน 3 ปีแรกของธนาคารใหม่ (เช่น 3.15%)</span>
+              <input id="refi-new-rate" type="number" min="0.5" max="15" step="0.05" value="3.15" aria-describedby="refi-new-hint" data-error="refi-new-err">
+              <div id="refi-new-err" class="error-msg"><span role="img" aria-label="Error">❌</span> ระบุระหว่าง 0.5% – 15%</div>
+            </div>
+          </div>
+
+          <h3>ค่าใช้จ่ายในการรีไฟแนนซ์ (ปรับเป็น 0 หากได้โปรฟรี)</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="refi-reg-pct">ค่าจดจำนอง (% ของยอดกู้)</label>
+              <span id="refi-reg-hint" class="hint">ปกติ 1% (ใส่ 0 หากธนาคารใหม่ฟรีค่าจดจำนอง)</span>
+              <input id="refi-reg-pct" type="number" min="0" max="2" step="0.1" value="1" aria-describedby="refi-reg-hint">
+            </div>
+            <div class="field">
+              <label for="refi-appraisal">ค่าประเมินราคาหลักทรัพย์ (บาท)</label>
+              <span id="refi-app-hint" class="hint">ปกติราว 2,500 – 4,000 บาท</span>
+              <input id="refi-appraisal" type="number" min="0" step="500" value="3000" aria-describedby="refi-app-hint">
+            </div>
+            <div class="field">
+              <label for="refi-other">ค่าประกันอัคคีภัย / ค่าธรรมเนียมอื่น (บาท)</label>
+              <span id="refi-oth-hint" class="hint">บวกค่าอากรแสตมป์ 0.05% (สูงสุด 10,000 บ.) ให้อัตโนมัติ</span>
+              <input id="refi-other" type="number" min="0" step="500" value="2500" aria-describedby="refi-oth-hint">
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="refi-res-heading">
+        <h2 id="refi-res-heading">2. สรุปความคุ้มค่าใน 3 ปี (36 งวด)</h2>
+        <div id="rf-verdict" class="verdict"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">ดอกเบี้ยเดิม (3 ปี)</div>
+            <div class="kpi-val" id="rf-old-int">0 บ.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">ดอกเบี้ย Retention (3 ปี)</div>
+            <div class="kpi-val" id="rf-ret-int">0 บ.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">ดอกเบี้ยรีไฟแนนซ์ (3 ปี)</div>
+            <div class="kpi-val" id="rf-new-int">0 บ.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">ค่าใช้จ่ายย้ายแบงก์รวม</div>
+            <div class="kpi-val" id="rf-cost">0 บ.</div>
+          </div>
+          <div class="kpi highlight">
+            <div class="kpi-label">ประหยัดสุทธิจากรีไฟแนนซ์</div>
+            <div class="kpi-val" id="rf-net">0 บ.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">จุดคืนทุนค่าใช้จ่าย</div>
+            <div class="kpi-val" id="rf-breakeven">-</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="pro-pack.html">เก็บตารางเทียบ 5 ธนาคารใน Excel Pro →</a>
+          <a class="btn btn-secondary" href="index.html">กลับไปคำนวณโปะบ้าน</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:1.5rem;" aria-labelledby="rf-table-heading">
+      <div tabindex="0" role="region" aria-labelledby="rf-table-heading" class="table-wrapper">
+        <table class="stackable" style="--label-2:'ดอกเบี้ย 3 ปี (บาท)'; --label-3:'ค่าใช้จ่ายย้ายแบงก์ (บาท)'; --label-4:'ต้นทุนรวม 3 ปี (บาท)'; --label-5:'เงินต้นคงเหลือหลัง 3 ปี (บาท)';">
+          <caption id="rf-table-heading">ตารางเปรียบเทียบต้นทุนรวม 3 ปี ทั้ง 3 ทางเลือก</caption>
+          <thead>
+            <tr>
+              <th>ทางเลือก</th>
+              <th class="num">ดอกเบี้ย 3 ปี (บาท)</th>
+              <th class="num">ค่าใช้จ่ายย้ายแบงก์ (บาท)</th>
+              <th class="num">ต้นทุนรวม 3 ปี (บาท)</th>
+              <th class="num">เงินต้นคงเหลือหลัง 3 ปี (บาท)</th>
+            </tr>
+          </thead>
+          <tbody id="rf-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">HomeLoanSmart TH • เทียบรีไฟแนนซ์ vs Retention ครบทุกค่าใช้จ่าย</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
