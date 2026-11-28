@@ -1,21 +1,20 @@
 // ศูนย์รวมลิงก์สร้างรายได้ของทีม Gemini — HomeLoanSmart TH
 window.HOMELOAN_CONFIG = {
   brand: "HomeLoanSmart TH",
-  lastUpdated: "2026-11-27",
-  // เมื่อผู้ใช้ผูก Gumroad แล้วใส่ลิงก์สินค้าจริงที่นี่
+  lastUpdated: "2026-11-28",
   gumroad: {
     enabled: false,
     priceTHB: 199,
     checkoutUrl: ""
   },
-  // เมื่อผู้ใช้ผูก ACCESSTRADE Thailand (หมวดรีไฟแนนซ์/สินเชื่อบ้าน) แล้วใส่ลิงก์ที่นี่
   affiliate: {
     enabled: false,
     refinanceCompare: "",
     homeInsurance: ""
   }
 };
-// HomeLoanSmart TH — Vanilla JS Engine (360-Month Amortization + Refinance vs Retention + Accessible UI)
+
+// HomeLoanSmart TH — Vanilla JS Engine (360-Month Amortization + Refinance vs Retention + Affordability DSR)
 (() => {
   "use strict";
 
@@ -27,6 +26,13 @@ window.HOMELOAN_CONFIG = {
     const r = (annualRatePct / 100) / 12;
     if (r === 0) return principal / months;
     return (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+  }
+
+  function pvFromPmt(monthlyPay, annualRatePct, months) {
+    if (monthlyPay <= 0 || months <= 0) return 0;
+    const r = (annualRatePct / 100) / 12;
+    if (r === 0) return monthlyPay * months;
+    return monthlyPay * ((Math.pow(1 + r, months) - 1) / (r * Math.pow(1 + r, months)));
   }
 
   function simulateMortgage(principal, annualRatePct, years, extraMonthly, extraAnnualBonus) {
@@ -47,7 +53,6 @@ window.HOMELOAN_CONFIG = {
       let pay = basePayment + extraMonthly;
       if (months % 12 === 0 && extraAnnualBonus > 0) pay += extraAnnualBonus;
       if (pay <= interest) {
-        // Prevent infinite loop if payment doesn't cover interest
         return { basePayment, totalInterest: Infinity, months: 600, yearly: [], invalid: true };
       }
       let prin = pay - interest;
@@ -389,7 +394,55 @@ window.HOMELOAN_CONFIG = {
     render();
   }
 
-  // 5. Pro Pack Gumroad CTA Hydration
+  // 5. Home Loan Affordability (DSR) Calculator
+  function initAffordabilityApp() {
+    const form = document.getElementById("afford-form");
+    if (!form) return;
+
+    const getVal = (id) => Math.max(0, Number(document.getElementById(id)?.value) || 0);
+
+    const render = () => {
+      const income = getVal("af-income");
+      const debt = getVal("af-debt");
+      const dsrPct = Math.min(70, Math.max(20, getVal("af-dsr")));
+      const rate = Math.max(0.5, getVal("af-rate"));
+      const years = Math.min(40, Math.max(5, getVal("af-years")));
+
+      const maxTotalDebt = income * (dsrPct / 100);
+      const maxHomePmt = Math.max(0, maxTotalDebt - debt);
+      const maxLoan = pvFromPmt(maxHomePmt, rate, years * 12);
+      // Conservative Thai bank rule of thumb: ~7,000 THB per 1M at 6-7% stress rate
+      const bankStressLoan = (maxHomePmt / 7000) * 1000000;
+      const perMillion = pmt(1000000, rate, years * 12);
+
+      document.getElementById("af-max-pmt").textContent = `${fmtTHB(maxHomePmt)} บ./ด.`;
+      document.getElementById("af-max-loan").textContent = `${fmtTHB(maxLoan)} บ.`;
+      document.getElementById("af-stress-loan").textContent = `${fmtTHB(bankStressLoan)} บ.`;
+      document.getElementById("af-per-m").textContent = `${fmtTHB(perMillion)} บ./ด.`;
+
+      const tbody = document.getElementById("af-table-body");
+      const salaries = [20000, 30000, 40000, 50000, 70000, 100000];
+      tbody.innerHTML = salaries
+        .map((sal) => {
+          const p40 = sal * 0.4;
+          const loanActual = pvFromPmt(p40, rate, years * 12);
+          const loanStress = (p40 / 7000) * 1000000;
+          return `<tr>
+            <th>${fmtTHB(sal)} บ./ด.</th>
+            <td class="num">${fmtTHB(p40)}</td>
+            <td class="num">${fmtTHB(loanStress)}</td>
+            <td class="num">${fmtTHB(loanActual)}</td>
+          </tr>`;
+        })
+        .join("");
+    };
+
+    form.addEventListener("input", render);
+    form.addEventListener("change", render);
+    render();
+  }
+
+  // 6. Pro Pack Gumroad CTA Hydration
   function initProPack() {
     const cta = document.getElementById("gumroad-cta");
     const note = document.getElementById("gumroad-status");
@@ -408,6 +461,7 @@ window.HOMELOAN_CONFIG = {
     initValidationSync();
     initMortgageApp();
     initRefinanceApp();
+    initAffordabilityApp();
     initProPack();
   });
 })();

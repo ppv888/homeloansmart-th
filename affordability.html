@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>เงินเดือนเท่านี้ กู้บ้านได้กี่ล้าน? คำนวณวงเงินกู้บ้าน &amp; ผ่อนล้านละกี่บาท | HomeLoanSmart TH</title>
+  <meta name="description" content="คำนวณความสามารถในการกู้บ้านจากเงินเดือนและภาระหนี้เดิม (DSR 40-50%) พร้อมตารางเงินเดือน 20,000-100,000 กู้บ้านได้กี่ล้าน และผ่อนบ้านล้านละกี่บาท ฟรี">
+  <link rel="canonical" href="https://ppv888.github.io/homeloansmart-th/affordability.html">
+  <meta property="og:title" content="เงินเดือนเท่านี้ กู้บ้านได้กี่ล้าน? คำนวณวงเงินกู้บ้านฟรี | HomeLoanSmart TH">
+  <meta property="og:description" content="เช็กวงเงินกู้บ้านสูงสุดจากเงินเดือนและภาระหนี้เดิม พร้อมเกณฑ์ผ่อนล้านละ 7,000 บาทของธนาคารไทย">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "เงินเดือน 30,000 บาท กู้บ้านได้ประมาณกี่ล้าน?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "หากไม่มีภาระหนี้เดิมและธนาคารคิดเพดานหนี้ (DSR) 40% จะผ่อนได้สูงสุดราว 12,000 บาท/เดือน คิดเป็นวงเงินกู้บ้านประมาณ 1.7–2.3 ล้านบาท ขึ้นกับเกณฑ์ดอกเบี้ยทดสอบ (Stress Test) และระยะเวลาผ่อน"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ผ่อนบ้านล้านละกี่บาทต่อเดือน?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "หากผ่อน 30 ปี ที่ดอกเบี้ยเฉลี่ย 4.5% จะผ่อนประมาณ 5,067 บาทต่อล้านบาท แต่ตอนพิจารณาสินเชื่อ ธนาคารไทยมักใช้เกณฑ์เผื่อดอกเบี้ยลอยตัว (Stress Test) ราว 6,500–7,000 บาทต่อล้านบาท"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>HomeLoanSmart TH</span>
+      </a>
+      <nav class="site-nav" aria-label="เมนูหลัก">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">☰</span>
+          <span>เมนู</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">คำนวณโปะบ้าน</a></li>
+          <li><a href="refinance.html">เทียบรีไฟแนนซ์ vs Retention</a></li>
+          <li><a href="affordability.html" aria-current="page">กู้บ้านได้กี่ล้าน</a></li>
+          <li><a href="pro-pack.html">ชุดไฟล์ Excel 360 งวด</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">เครื่องมือเช็กความพร้อมก่อนซื้อบ้าน • เกณฑ์ DSR ธนาคารไทย</div>
+      <h1>เงินเดือนเท่านี้ กู้บ้านได้กี่ล้าน? &amp; ผ่อนบ้านล้านละกี่บาท</h1>
+      <p>กรอกรายได้ต่อเดือนและภาระผ่อนหนี้เดิม (เช่น ค่างวดรถ/บัตรเครดิต) ระบบคำนวณยอดผ่อนที่ปลอดภัยและวงเงินกู้บ้านทั้งแบบ **เกณฑ์อนุรักษนิยมของธนาคารไทย (ล้านละ 7,000 บ.)** และแบบตามดอกเบี้ยจริง — คำนวณ 100% บนเครื่องคุณ ไม่เก็บข้อมูล</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="af-form-heading">
+        <h2 id="af-form-heading">1. กรอกรายได้และภาระหนี้ปัจจุบัน</h2>
+        <form id="afford-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="af-income">รายได้รวมต่อเดือน (บาท)</label>
+              <span id="af-inc-hint" class="hint">เงินเดือน + รายได้ประจำที่พิสูจน์ได้ (รวมผู้กู้ร่วมได้)</span>
+              <input id="af-income" type="number" min="10000" step="2000" value="40000" required aria-describedby="af-inc-hint" data-error="af-inc-err">
+              <div id="af-inc-err" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณากรอกรายได้ตั้งแต่ 10,000 บาทขึ้นไป</div>
+            </div>
+            <div class="field">
+              <label for="af-debt">ภาระผ่อนหนี้เดิมต่อเดือน (บาท)</label>
+              <span id="af-debt-hint" class="hint">ผ่อนรถ ผ่อนมือถือ บัตรเครดิตขั้นต่ำ (ไม่มีใส่ 0)</span>
+              <input id="af-debt" type="number" min="0" step="500" value="0" aria-describedby="af-debt-hint" data-error="af-debt-err">
+              <div id="af-debt-err" class="error-msg"><span role="img" aria-label="Error">❌</span> กรอกตัวเลขตั้งแต่ 0 ขึ้นไป</div>
+            </div>
+            <div class="field">
+              <label for="af-dsr">เพดานภาระหนี้ต่อรายได้ (DSR %)</label>
+              <span id="af-dsr-hint" class="hint">40% = ผ่อนสบาย/มาตรฐาน, 50% = รายได้สูง</span>
+              <select id="af-dsr" aria-describedby="af-dsr-hint">
+                <option value="40" selected>40% (มาตรฐานแนะนำ / ไม่ตึงมือ)</option>
+                <option value="50">50% (เกณฑ์รายได้ 40,000+ บาท)</option>
+                <option value="60">60% (เกณฑ์สูงสุดบางธนาคาร)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="af-rate">อัตราดอกเบี้ยเฉลี่ยที่คาด (% ต่อปี)</label>
+              <span id="af-rate-hint" class="hint">เช่น 4.5% (ใช้คำนวณค่างวดจริง)</span>
+              <input id="af-rate" type="number" min="1" max="15" step="0.1" value="4.5" aria-describedby="af-rate-hint">
+            </div>
+            <div class="field">
+              <label for="af-years">ระยะเวลากู้ (ปี)</label>
+              <span id="af-yr-hint" class="hint">ทั่วไป 30 ปี (อายุผู้กู้รวมปีผ่อนไม่เกิน 65–70 ปี)</span>
+              <input id="af-years" type="number" min="5" max="40" step="1" value="30" aria-describedby="af-yr-hint">
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="af-res-heading">
+        <h2 id="af-res-heading">2. วงเงินกู้บ้านโดยประมาณ</h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">ยอดผ่อนบ้านสูงสุดที่รับได้</div>
+            <div class="kpi-val" id="af-max-pmt">0 บ./ด.</div>
+          </div>
+          <div class="kpi highlight">
+            <div class="kpi-label">วงเงินกู้เกณฑ์ธนาคาร (ล้านละ 7,000)</div>
+            <div class="kpi-val" id="af-stress-loan">0 บ.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">วงเงินตามดอกเบี้ยที่กรอก</div>
+            <div class="kpi-val" id="af-max-loan">0 บ.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">ผ่อนบ้านล้านละ (ตามดอกเบี้ยที่กรอก)</div>
+            <div class="kpi-val" id="af-per-m">0 บ./ด.</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="index.html">จำลองแผนโปะบ้าน 30 ปี →</a>
+          <a class="btn btn-secondary" href="refinance.html">เทียบรีไฟแนนซ์ 3 ปี</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:1.5rem;" aria-labelledby="af-table-heading">
+      <div tabindex="0" role="region" aria-labelledby="af-table-heading" class="table-wrapper">
+        <table class="stackable" style="--label-2:'ผ่อนสูงสุด/เดือน (DSR 40%)'; --label-3:'วงเงินเกณฑ์แบงก์ (ล้านละ 7,000)'; --label-4:'วงเงินตามดอกเบี้ยที่กรอก';">
+          <caption id="af-table-heading">ตารางเทียบเงินเดือน 20,000 – 100,000 บาท กู้บ้านได้ประมาณกี่บาท (กรณีไม่มีหนี้เดิม)</caption>
+          <thead>
+            <tr>
+              <th>เงินเดือน</th>
+              <th class="num">ผ่อนสูงสุด/เดือน (DSR 40%)</th>
+              <th class="num">วงเงินเกณฑ์แบงก์ (ล้านละ 7,000)</th>
+              <th class="num">วงเงินตามดอกเบี้ยที่กรอก</th>
+            </tr>
+          </thead>
+          <tbody id="af-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>หมายเหตุ:</strong> วงเงินกู้จริงขึ้นกับประวัติเครดิตบูโร อาชีพ อายุผู้กู้ ประเภทหลักทรัพย์ (บ้าน/คอนโด) และเกณฑ์ DSR ของแต่ละธนาคาร
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">HomeLoanSmart TH • คำนวณวงเงินกู้บ้าน โปะบ้าน และรีไฟแนนซ์ 3 ปี</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
